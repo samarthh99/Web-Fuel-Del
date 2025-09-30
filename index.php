@@ -55,82 +55,137 @@ if (isset($_GET['logout'])) {
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Fuel Delivery</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: black;
-      color: white;
-      overflow: hidden;
-    }
-    .hidden { display: none; }
-    .image-container {
-      position: fixed;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      z-index: -1;
-      overflow: hidden;
-    }
-    .image-container img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-    }
-    .login-container, .dashboard, .form-page {
-      background: rgba(0, 0, 0, 0.5);
-      padding: 40px;
-      margin: 14% auto;
-      max-width: 400px;
-      border-radius: 10px;
-      text-align: center;
-    }
-    input, button {
-      width: 100%;
-      padding: 10px;
-      margin: 10px 0;
-      border-radius: 5px;
-      border: none;
-    }
-    button {
-      background: orange;
-      color: white;
-      font-size: 16px;
-      cursor: pointer;
-    }
-    .dashboard-text {
-      margin: 10px 0;
-      padding: 15px;
-      background: rgba(0, 0, 0, 0.5);
-      border-radius: 10px;
-      cursor: pointer;
-      font-size: 20px;
-    }
-    .options {
-      position: absolute;
-      top: 10px; right: 10px;
-      display: flex;
-      gap: 20px;
-    }
-    .option-box {
-      background: rgba(159, 36, 36, 0.5);
-      padding: 10px 20px;
-      border-radius: 5px;
-      color: white;
-      font-size: 18px;
-      cursor: pointer;
-    }
-    .logout {
-      margin-top: 20px;
-      color: red;
-      cursor: pointer;
-    }
-    .error {
-      color: red;
-      font-size: 14px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fuel Delivery</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, rgba(45,0,80,0.85), rgba(0,0,0,0.85));
+    color: white;
+    overflow: hidden;
+  }
+
+  .hidden { display: none; }
+
+  .image-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: -1;
+    overflow: hidden;
+  }
+
+  .image-container img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: brightness(0.6) blur(2px);
+  }
+
+  .login-container, .dashboard, .form-page {
+    background: rgba(30, 0, 60, 0.6);
+    padding: 40px;
+    margin: 10% auto;
+    max-width: 400px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 8px 32px 0 rgba(0,0,0,0.37);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.18);
+    transition: transform 0.4s ease-in-out;
+  }
+
+  input, button {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    transition: all 0.3s ease;
+  }
+
+  input {
+    background: rgba(255,255,255,0.1);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+
+  input:focus {
+    border-color: violet;
+    box-shadow: 0 0 10px violet;
+  }
+
+  button {
+    background: linear-gradient(90deg, violet, purple);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 0 20px violet;
+    border: none;
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+  }
+
+  button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px violet, 0 0 40px purple;
+  }
+
+  .dashboard-text {
+    margin: 15px 0;
+    padding: 20px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 20px;
+    transition: background 0.3s ease, transform 0.3s ease;
+  }
+
+  .dashboard-text:hover {
+    background: rgba(255,255,255,0.1);
+    transform: translateY(-3px);
+  }
+
+  .options {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    gap: 15px;
+  }
+
+  .option-box {
+    background: rgba(75,0,130,0.6);
+    padding: 10px 20px;
+    border-radius: 12px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(138,43,226,0.6);
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+  }
+
+  .option-box:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px violet;
+  }
+
+  .logout {
+    margin-top: 20px;
+    color: red;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+
+  .error {
+    color: red;
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+
+</style>
 </head>
 <body>
   <div class="image-container">
@@ -144,9 +199,8 @@ if (isset($_GET['logout'])) {
   </div>
 
   <!-- Login -->
-  <div id="loginPage" class="login-container <?php echo isset($_SESSION['username']) ? 'hidden' : ''; ?>">
+  <div id="loginPage" class="login-container hidden">
     <h2>Login</h2>
-    <?php if (isset($login_error)) echo "<div class='error'>$login_error</div>"; ?>
     <form method="post">
       <input type="text" name="username" placeholder="Username" required />
       <input type="password" name="password" placeholder="Password" required />
@@ -156,9 +210,8 @@ if (isset($_GET['logout'])) {
   </div>
 
   <!-- Sign Up -->
-  <div id="signupPage" class="hidden login-container">
+  <div id="signupPage" class="login-container hidden">
     <h2>Sign Up</h2>
-    <?php if (isset($register_error)) echo "<div class='error'>$register_error</div>"; ?>
     <form method="post">
       <input type="text" name="newUsername" placeholder="Create username" required />
       <input type="email" name="newEmail" placeholder="Email address" required />
@@ -171,7 +224,7 @@ if (isset($_GET['logout'])) {
 
   <!-- Dashboard -->
   <div id="dashboard" class="hidden dashboard">
-    <h2>Welcome, <?php echo $_SESSION['username'] ?? ''; ?>!</h2>
+    <h2>Welcome!</h2>
     <div class="dashboard-text" onclick="navigateTo('petrol')">Petrol Delivery</div>
     <div class="dashboard-text" onclick="navigateTo('diesel')">Diesel Delivery</div>
     <div class="dashboard-text" onclick="window.location.href='https://t.me/Fuelforyoubots'">Emergency Fuel Delivery</div>
@@ -212,12 +265,10 @@ if (isset($_GET['logout'])) {
     }
 
     window.onload = function () {
-      <?php if (isset($_SESSION['username'])): ?>
-        showPage('dashboard');
-      <?php else: ?>
-        showPage('login');
-      <?php endif; ?>
+      showPage('login');
     };
   </script>
 </body>
 </html>
+
+
